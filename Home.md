@@ -1,30 +1,27 @@
 # GRIDA documentation
 
-## Clients
+## Clients
 
 ### Using GridaClient
 
-This does synchronous stuff.
+This does synchronous stuff the command described bellow
 
-`getRemoteFile`
+This does not use pools and it does not do disk size verification.
 
-`getRemoteFolder`
+### Using GridaPoolClient
 
-`uploadFile`
+All operations (download/upload/replicate/delete) are asynchronous and are handled into dedicated pools.
+They are all identified by an `operationId` to monitor them.
 
-`delete`
-
-### Usign GridaPoolClient
-
-## Internal technicals
+## Technical implementations
 
 All the commands are handled in the `Executor` class.
 
-# Caching
+### Caching
 
 TODO
 
-# GetRemoteFile commmand
+### GetRemoteFile commmand
 
 - Checks CacheBusiness.
 - If absent or outdated, checks if dest file already exists
@@ -34,7 +31,7 @@ TODO
 
 *NO DISK SIZE CHECK*
 
-# GetRemoteFolder command
+### GetRemoteFolder command
 
 - recursive
 - download each file with `dget` (except if dest file already exists and is not outdated)
@@ -46,7 +43,7 @@ TODO
 
 *NO DISK SIZE CHECK*
 
-# UploadFile Command
+### UploadFile Command
 
 - using dput
 - using SE configured in grida conf file (try in order in order, stop when 1 is ok)
@@ -56,7 +53,7 @@ TODO
 
 *NO POOLING*
 
-# Delete Command
+### Delete Command
 
 - do a `dirac-dms-clean-directory` if it is a directory
 - do a `dirac-dms-remove-files` if it is a file
