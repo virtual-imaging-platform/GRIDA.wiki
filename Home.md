@@ -15,7 +15,7 @@ They are all identified by an `operationId` to monitor them.
 
 In the case of file Download (not folder), a size check is done by checking the size to download and the disk free space (in `PoolOperation::addOperation`).
 
-## Technical implementations
+## Technical implementations
 
 All the commands are handled in the `Executor` class.
 
